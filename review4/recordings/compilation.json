@@ -1,0 +1,9 @@
+{
+  "peak_db": -1.8,
+  "mean_db": -27.3,
+  "samples_per_channel": 28707200,
+  "bytes": 215869772,
+  "sha256": "9a558cfef7e294786232f599efffe1df07c50db727b44b37598ad75dee0a92de",
+  "decoded_frames": 17942,
+  "frame_checksum": "2113a4659fbc9b9f54f5b190b9483440f5b14194e4928316a4fbbce65c87a66b"
+}

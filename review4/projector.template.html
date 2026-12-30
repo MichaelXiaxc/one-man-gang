@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团伙作案 · 现场版 · 逐案放映</title>
+<style>
+:root {color-scheme:dark; --bg:#080f20;--text:#fff6df;--gold:#ffe442;--mint:#44f5d7;--dim:#b3bfd4;--panel:#131f36;--border:#2b3d59}
+* {box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{width:min(96%,1740px,calc(117vh + 300px));margin:auto;padding:12px 0 18px}
+a,button{cursor:pointer;color:inherit;font:inherit;transition:background .13s,color .13s,border-color .13s}
+a{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--border);padding:5px 14px;font-size:14px;font-weight:700;border-radius:3px}
+a:hover,button:hover{color:var(--gold);border-color:var(--gold)}
+button{padding:6px 10px;border:1px solid var(--border);background:var(--panel);border-radius:3px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header,h1,nav,.row,#transport,#speed,#shots{display:flex;align-items:center}
+header,.row{justify-content:space-between;gap:14px}
+header{margin:0 0 14px}
+h1{gap:15px;margin:0;font-weight:900;font-size:21px;line-height:1.45;letter-spacing:.04em}
+h1 b{font-size:23px;transform:skewX(-7deg);margin-left:3px;background:var(--gold);color:var(--bg);padding:1px 11px 3px}
+h1 span{color:var(--mint);font-size:14px;letter-spacing:.13em}
+nav{gap:9px;flex-wrap:wrap}
+nav a:first-child{color:var(--mint)}
+#desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,23%);gap:18px;align-items:start}
+#player{border:1px solid var(--border);background:#030612}
+video{background:#030612;display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+#player:fullscreen{display:flex;flex-direction:column;justify-content:center}
+#player:fullscreen video{max-height:calc(100vh - 53px)}
+#transport{gap:10px;background:var(--panel);padding:6px 9px;min-height:43px}
+#transport button{color:var(--gold);font-weight:700;font-size:14px;padding:2px 8px;white-space:nowrap;border-color:transparent}
+#transport button:hover{background:#293756}
+#transport input{flex:1;min-width:20px;cursor:pointer;accent-color:var(--mint)}
+#transport time,.tc,#speed button,#counter{font:600 14px Consolas,monospace;font-variant-numeric:tabular-nums}
+time,small{color:var(--dim)}
+#cursor{color:var(--text)}
+#shots{gap:6px;flex-wrap:wrap;margin:12px 0}
+#shots button{font-weight:700;font-size:14px;white-space:nowrap;padding:5px 9px}
+#shots span{margin-right:8px;color:var(--mint);font-size:13px}
+#shots button[aria-current=true]{border-color:var(--mint);background:#17363e}
+#note{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--border);font-size:16px}
+#round{color:var(--mint);white-space:nowrap;font-size:15px}
+#scenes{display:grid;gap:clamp(2px,.36vh,6px)}
+#scenes article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+#scenes a{font-size:13px;color:var(--dim);padding:0 8px}
+#scenes a:hover{color:var(--mint);border-color:var(--mint)}
+#scenes button{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:5px;align-items:center;border:1px solid var(--border);border-left:4px solid var(--hl);padding:3px 9px;min-height:clamp(30px,4.38vh,48px);text-align:left;line-height:1.28;font-weight:700}
+#scenes button[aria-current=true]{border-color:var(--hl);background:#253751;color:var(--hl)}
+#scenes button:hover{border-color:var(--hl)}
+#scenes b{font:800 19px Consolas,monospace;color:var(--hl)}
+#scenes time{font-size:13px}
+#scenes span{min-width:0;overflow-wrap:anywhere}
+.row{margin:13px 0;color:var(--dim);font-size:13px}
+#speed{gap:5px}
+#speed button{padding:5px 9px;font-size:13px}
+#speed [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+p{color:var(--dim);font-size:13px;line-height:1.65;margin:0}
+#error{color:#ff90b3;padding:12px}
+footer{color:var(--dim);font:13px Consolas,monospace;padding-top:12px;margin-top:16px;border-top:1px solid var(--border)}
+#timing{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim);min-height:33px}
+#timing button{font-size:14px;padding:3px 7px;white-space:nowrap}
+#timing b{color:var(--gold);margin-right:8px}
+#timing button[aria-current=true]{color:var(--bg);background:var(--gold)}
+#timing button[aria-current=true] b{color:inherit}
+@media(min-width:1500px){body{font-size:16px}#note{font-size:17px}}
+@media(max-width:980px){main{width:95%}#desk{grid-template-columns:minmax(0,1fr);gap:6px}#scenes{grid-template-columns:repeat(2,minmax(0,1fr))}#scenes button{padding:8px}h1{font-size:19px}h1 b{font-size:20px}#note{font-size:15px}.row{justify-content:flex-start}}
+@media(max-width:660px){#scenes{grid-template-columns:minmax(0,1fr)}header{flex-wrap:wrap;gap:10px}h1{gap:10px}a{padding:4px 10px}#note{display:block}#round{margin-right:10px}#total,#divider{display:none}#transport{gap:5px}#transport button{padding:2px 4px}#shots button{font-size:13px}#shots span{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><b>团伙作案</b><span>现场版</span>逐案放映</h1>
+<nav><a href="__SINGLE__" id="single">本案单片</a><a href="__SOURCE__">十六案合辑</a><a href="四案全员撤离.mp4" title="第 13 至 16 案的最后一轮">四案全员撤离</a></nav>
+</header>
+<div id="desk">
+<section>
+<div id="player">
+<video id="movie" src="__SOURCE__" aria-label="十六案官方解法" controls playsinline preload="auto"></video>
+<div id="transport">
+<button id="play">播放</button><input min="0" max="1" type="range" value="0" step=".001" aria-label="进度">
+<time id="cursor">00:00.0</time><small id="divider">/</small><time id="total"></time><button id="fs">全屏</button>
+</div>
+</div>
+<p id="error" hidden>请完整解压后再打开本页。也可直接用桌面播放器打开同目录中的 MP4。</p>
+<div id="shots" aria-label="本案关键动作"></div>
+<div id="note"><strong id="round"></strong><span id="advice"></span></div>
+<div id="timing" aria-label="本轮按键与对应倒计时"></div>
+</section>
+<aside>
+<div id="scenes" aria-label="按案跳转"></div>
+<div class="row"><span>播放速度</span><div id="speed"><button>0.25×</button><button>0.5×</button><button aria-pressed="true">1×</button><button>1.5×</button></div></div>
+<p>点击案件、动作或按键跳转。按键旁的秒数对应游戏倒计时。空格暂停，左右方向键逐帧查看。</p>
+</aside>
+</div>
+<footer>十六案官方解法　 /　 实机录制　 /　 1280 × 720　 ·　 30 FPS</footer>
+</main>
+<script>
+"use strict";
+const cases=__DATA__
+const $=id=>document.getElementById(id), video=$("movie"), bar=document.querySelector("#transport input")
+const colors=["#ff739f","#ffad61","#6dd8ff","#b5a3ff","#ffe352","#72efcf"]
+const pad=x=>String(x).padStart(2,"0")
+const stamp=t=>{const d=Math.max(0,Math.round(t*10));return pad(Math.floor(d/600))+":"+pad(Math.floor(d/10)%60)+"."+d%10}
+const chapterAt=(f,list,get)=>{let k=0;for(let i=1;i<list.length;i++){if(get(list[i])>f+.075)break;k=i}return k}
+let scene=-1,take=-1,rate=1
+function part(tag,cls,label){
+ const v=document.createElement(tag);if(cls)v.className=cls;v.textContent=label;return v
+}
+function choose(t){
+ const f=t*30,i=chapterAt(f,cases,r=>r.start),r=cases[i]
+ if(i!==scene){
+  scene=i;take=-1
+  Array.from($("scenes").children).forEach((b,j)=>b.children[0].setAttribute("aria-current",String(i===j)))
+  $("single").href=r.file
+  $("single").setAttribute("aria-label",r.title+"单片")
+  $("shots").replaceChildren(...r.shots.map(([frame,label])=>{
+   const b=document.createElement("button")
+   const round=r.rounds.find(v=>v[0]===frame)
+   if(round)b.title=round[1]+"　"+round[2]
+   b.append(part("span","tc",stamp(frame/30)),document.createTextNode(label))
+   b.onclick=()=>seek(frame/30)
+   return b
+  }))
+ }
+ const j=chapterAt(f,r.rounds,v=>v[0])
+ if(take!==j){
+  take=j
+  $("round").textContent="第 "+pad(j+1)+" 轮　"+r.rounds[j][1]
+  $("advice").textContent=r.rounds[j][2]
+  Array.from($("shots").children).forEach((b,k)=>b.setAttribute("aria-current",String(r.shots[k][0]===r.rounds[j][0])))
+  const presses=r.rounds[j][3]
+  $("timing").replaceChildren(part("span","",presses.length?"倒计时":"本轮只需移动或等待"),...presses.map(([frame,key,remaining,hint])=>{
+   const b=document.createElement("button")
+   b.title="剩 "+remaining+" 秒　"+key+" "+hint
+   b.append(part("b","",key),part("span","tc",remaining+" s"))
+   b.onclick=()=>seek(Math.max(r.rounds[j][0],frame-21)/30)
+   return b
+  }))
+ }
+ r.rounds[j][3].forEach(([frame],i)=>$("timing").children[i+1].setAttribute("aria-current",String(f>=frame-.075&&f<frame+12)))
+}
+function seek(t){
+ video.currentTime=t;video.playbackRate=rate;choose(t)
+ video.play().catch(e=>{if(e.name!=="AbortError")video.controls=true})
+}
+function refresh(){
+ const t=video.currentTime
+ $("cursor").textContent=stamp(t);bar.value=t;choose(t)
+}
+function toggle(){if(video.paused)video.play().catch(()=>{video.controls=true});else video.pause()}
+$("play").onclick=video.onclick=toggle
+video.onplay=()=>{$("play").textContent="暂停"}
+video.onpause=()=>{$("play").textContent="播放"}
+video.onseeked=video.ontimeupdate=refresh
+video.onerror=()=>{$("error").hidden=false}
+$("fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():$("player").requestFullscreen()
+document.onfullscreenchange=()=>{$("fs").textContent=document.fullscreenElement?"退出全屏":"全屏"}
+bar.oninput=()=>{video.currentTime=Number(bar.value);refresh()}
+for(const b of $("speed").children)b.onclick=()=>{video.playbackRate=rate=parseFloat(b.textContent)}
+video.onratechange=()=>{
+ rate=video.playbackRate
+ for(const b of $("speed").children)b.setAttribute("aria-pressed",String(parseFloat(b.textContent)===rate))
+}
+window.onkeydown=e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.code==="Space"){e.preventDefault();toggle()}
+ if(e.code==="ArrowLeft"||e.code==="ArrowRight"){
+  e.preventDefault();video.pause()
+  video.currentTime=Math.max(0,Math.round(video.currentTime*30)+(e.code==="ArrowLeft"?-1:1))/30
+  refresh()
+ }
+}
+$("scenes").replaceChildren(...cases.map(r=>{
+ const item=document.createElement("article"),b=document.createElement("button")
+ const link=part("a","","单片")
+ link.href=r.file
+ link.setAttribute("aria-label",pad(r.id)+" "+r.title+"单片")
+ b.style.setProperty("--hl",colors[(r.id-1)%colors.length])
+ b.append(part("b","",pad(r.id)),part("span","",r.title),part("time","tc",stamp(r.start/30)))
+ b.onclick=()=>seek(r.start/30)
+ item.append(b,link)
+ return item
+}))
+function metadata(){
+ const end=cases[cases.length-1]
+ const duration=video.duration||(end.start+end.frames)/30
+ bar.max=duration;$("total").textContent=stamp(duration)
+}
+video.onloadedmetadata=metadata
+metadata();choose(0);video.controls=false
+if(video.error)$("error").hidden=false
+</script>
+</body>
+</html>

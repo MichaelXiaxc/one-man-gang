@@ -1,0 +1,382 @@
+{
+  "caption_size": 23,
+  "fps": 30,
+  "frames": 803,
+  "hz": 60,
+  "id": 8,
+  "limit": 19,
+  "mask": "赤狐",
+  "name": "货运车场",
+  "notes": [
+    "按住西北角开关到回车铃响，松手跑去原车位按 E 上车",
+    "向右破墙装货，原车位停车等白兔搭车，再一起撤离"
+  ],
+  "rounds": [
+    {
+      "buttons": [
+        {
+          "frame": 116,
+          "key": "E",
+          "t": 138,
+          "target": "pad0"
+        },
+        {
+          "frame": 287,
+          "key": "松开 E",
+          "t": 480,
+          "target": ""
+        },
+        {
+          "frame": 319,
+          "key": "E",
+          "t": 545,
+          "target": "ride"
+        },
+        {
+          "frame": 328,
+          "key": "R",
+          "t": 564,
+          "target": ""
+        }
+      ],
+      "caught": false,
+      "events": [
+        {
+          "frame": 116,
+          "id": 0,
+          "t": 138,
+          "tag": "switch",
+          "text": ""
+        },
+        {
+          "frame": 116,
+          "id": -1,
+          "t": 138,
+          "tag": "door",
+          "text": "吊桥"
+        },
+        {
+          "frame": 217,
+          "id": -1,
+          "t": 340,
+          "tag": "switch",
+          "text": "回车"
+        },
+        {
+          "frame": 247,
+          "id": -1,
+          "t": 400,
+          "tag": "switch",
+          "text": "回车"
+        },
+        {
+          "frame": 277,
+          "id": -1,
+          "t": 460,
+          "tag": "bell",
+          "text": "回车"
+        },
+        {
+          "frame": 287,
+          "id": 0,
+          "t": 480,
+          "tag": "switch",
+          "text": ""
+        },
+        {
+          "frame": 287,
+          "id": -1,
+          "t": 480,
+          "tag": "close",
+          "text": "吊桥"
+        },
+        {
+          "frame": 319,
+          "id": 0,
+          "t": 545,
+          "tag": "car",
+          "text": ""
+        }
+      ],
+      "first": 47,
+      "id": 1,
+      "mask": "白兔",
+      "rewind": 328,
+      "start": 34,
+      "ticks": 564
+    },
+    {
+      "buttons": [
+        {
+          "frame": 393,
+          "key": "E",
+          "t": 72,
+          "target": "ride"
+        },
+        {
+          "frame": 432,
+          "key": "D 发车",
+          "t": 151,
+          "target": "drive"
+        },
+        {
+          "frame": 503,
+          "key": "E",
+          "t": 289,
+          "target": "load"
+        },
+        {
+          "frame": 737,
+          "key": "E",
+          "t": 756,
+          "target": "deliver"
+        }
+      ],
+      "caught": false,
+      "events": [
+        {
+          "frame": 393,
+          "id": 1,
+          "t": 72,
+          "tag": "car",
+          "text": ""
+        },
+        {
+          "frame": 426,
+          "id": 0,
+          "t": 138,
+          "tag": "switch",
+          "text": ""
+        },
+        {
+          "frame": 426,
+          "id": -1,
+          "t": 138,
+          "tag": "door",
+          "text": "吊桥"
+        },
+        {
+          "frame": 474,
+          "id": 1,
+          "t": 235,
+          "tag": "smash",
+          "text": ""
+        },
+        {
+          "frame": 503,
+          "id": 1,
+          "t": 289,
+          "tag": "take",
+          "text": "loot"
+        },
+        {
+          "frame": 529,
+          "id": -1,
+          "t": 340,
+          "tag": "switch",
+          "text": "回车"
+        },
+        {
+          "frame": 559,
+          "id": -1,
+          "t": 400,
+          "tag": "switch",
+          "text": "回车"
+        },
+        {
+          "frame": 589,
+          "id": -1,
+          "t": 460,
+          "tag": "bell",
+          "text": "回车"
+        },
+        {
+          "frame": 599,
+          "id": 0,
+          "t": 480,
+          "tag": "switch",
+          "text": ""
+        },
+        {
+          "frame": 599,
+          "id": -1,
+          "t": 480,
+          "tag": "close",
+          "text": "吊桥"
+        },
+        {
+          "frame": 631,
+          "id": 0,
+          "t": 545,
+          "tag": "car",
+          "text": ""
+        },
+        {
+          "frame": 649,
+          "id": -1,
+          "t": 580,
+          "tag": "close",
+          "text": "回车"
+        },
+        {
+          "frame": 737,
+          "id": 1,
+          "t": 756,
+          "tag": "handoff",
+          "text": "交货"
+        },
+        {
+          "frame": 737,
+          "id": 1,
+          "t": 756,
+          "tag": "win",
+          "text": ""
+        }
+      ],
+      "first": 357,
+      "id": 2,
+      "mask": "赤狐",
+      "start": 344,
+      "ticks": 757
+    }
+  ],
+  "summary": {
+    "cash": 670000,
+    "caught": 0,
+    "count": 2,
+    "crashes": 0,
+    "damage": 89000,
+    "escaped": 2,
+    "level": 8,
+    "note": "嫌疑人坚称独自作案。经核实，其供述属实。",
+    "passes": 0,
+    "saves": 0,
+    "special": true,
+    "stars": [
+      true,
+      true,
+      true
+    ],
+    "tick": 757,
+    "winner": 1
+  },
+  "win_frame": 737,
+  "win_tick": 756,
+  "winner": 2,
+  "file": "08 货运车场.mp4",
+  "sources": {
+    "Street/cast.gd": "6b1e66160e876d62b73a270141a4c59f09d80594fc623958e74436705041c553",
+    "Street/cast_dial.gdshader": "7f8628c3ca92b97c378bb2aed50605824ffab7adba8f7e346dbc060f6566c4b5",
+    "Street/cast_evidence.gd": "e60a268fc62c50ebedf1ad26c72408f65388a486ca78c41ead22372b2c814d62",
+    "Street/cast_factory.gd": "9e1b380136f12d3c32af05150427ceef4666496edeb0209e9c521da45669e0e7",
+    "Street/cast_hardware.gd": "bfea48d21b44d9c18b36ce881ea9ed114b29b5482b777c99a748c9e8da0a5468",
+    "Street/cast_items.gd": "941864434670188407827837be7b2d44936035e5c1505f327a0d63f67fff4f01",
+    "Street/cast_masks.gd": "5938db344ef3ae2c6a62c5d991b770470e366b986f335f1b7583cd88a9f82a50",
+    "Street/cast_mesh.gd": "f64afe61da2ac4a47a35788785ce884595af9794dbe8557eb85bf8f3c6836789",
+    "Street/cast_stunts.gd": "2ad43f32427916eb4a2fb98c98abf93ea8224ca0097014017c3e42f06f569db3",
+    "Street/cast_wayfinding.gd": "57535f0fdeda499eb4c9914e19a68f35abc61813dea3e39d55110c2c6e6f78ef",
+    "Street/main.gd": "95431956658f80baf321eb2ec63a6c9c96b9a3c59a4005795f7dd67997de6acc",
+    "Street/main.tscn": "0df904daf054a94f710954b0ec13974db044ca7298672aee3cf2f3cd23746405",
+    "Street/plans.gd": "1b0931536eef699f3218a21538be66dbb3f64fbd8c67e58ad5b27dfa52e2f487",
+    "Street/project.godot": "b570b2aa119daf9992bde79983b88262b792eebf5da59c94d15f609bbaca37f0",
+    "Street/routes.gd": "42ed7989e4ff04172447c83e656ad838903f55fce28034881de87fb2f85a9c20",
+    "Street/scene.gd": "19bb36cc077005d4ab560888b94a21649973e707874abcc74c77e158ed3c5ac7",
+    "Street/selfcheck.gd": "2bc8ce21985353110623832a78f7f30ac6049453744a4092bf0f424f3d9a665c",
+    "Street/sim.gd": "a20125c18356be8f2db9c8e41fa125d190a674864f2bcf98b183371f9fafa6ea",
+    "Street/sound.gd": "6a856b16e7d5f758f8863b40973ae127087d7f3e2b45aaff80c2ad9575aee56a",
+    "Street/stage.gd": "5eda86ad05b6f63501959db5add13d91f4345eaaf2becf9ce339e8d51bf83cce",
+    "Street/stage_dress.gd": "e011423d647ae8070f13b550f023a129a5a855908a8975163b25e6a409736f2a",
+    "Street/stage_encore.gd": "97946a163dd541afc5e784cb5f022614001c8b11d62848b7e5df2bbcc125ca16",
+    "Street/stage_floor.gdshader": "c44d772a8ba50f06bcbc8a0f6150bde36811e24684d192ab76be522d9e2254b4",
+    "Street/stage_geo.gd": "152eb26b59ac93f3a597b1df49cef26a985d35a83b22c4aaffe7b08dfe238164",
+    "Street/stage_ground.gdshader": "98f844919878e8786a585e3bd0a2dd105980a8bf3a28c0e88ceaa8d63ca358ab",
+    "Street/stage_rain.gdshader": "30d09d0986b6ed5dda999613800508f0e74ca69bb9ccbdee9d964d119d6aa7bc",
+    "Street/stage_tour.gd": "502041040dc3797834b51d80c5c614787086ef74d0fb6358aa118a67b1dbf995",
+    "Street/stage_venue.gdshader": "6f8a266c0a810e3f8791210e3d09f42c3635de27842983eee9541e048eca8857",
+    "Street/tempo.gd": "503d5040690ccd6d59b1e64b98b45f905c3649b162ac92c0214120c6a0189f42",
+    "Street/ui.gd": "1270b742ebf9829362979d673708be4d0c44ed01ee48c9d57c868fb3f07424c7",
+    "Street/verify.gd": "97cedd8d073f8cd6c27fe9b644f4e22c9ec98a19be7edcc7a831dc831c1aa76b",
+    "Street/audio/alarm.ogg": "4d0f9801a92000d3dec7481f00eeb27216de9e79a9e79abc2c0e1d7085d23e5e",
+    "Street/audio/alarm.ogg.import": "4b78f87ee6416c99513235256653cf2c97b905f801152e8958f22a59fe7dae54",
+    "Street/audio/alert.wav": "c300d1e31fad56bb7a6b1e40719860b05197ce2f434dec680ed9792fb2981107",
+    "Street/audio/alert.wav.import": "34d53f152155891aef021a39eca3f20aad2bd0de41f462ccdb02154d4a604c67",
+    "Street/audio/bell.wav": "6580d600546f761df1872a5df04c3aad54a2f507f51ba2661ed1d50e2f473356",
+    "Street/audio/bell.wav.import": "95a6abb317bb2880a9ae5f835579e9f2050c4c974466076e9f55aabc71e841cc",
+    "Street/audio/bump.wav": "19f2f4853aa64568e255bfc97e360e999eac06578f96184058dcc0599beb7421",
+    "Street/audio/bump.wav.import": "57fc5882ddfa1f7b845ecac3f84e81981d9fe1756869c3d718073f284eba46fe",
+    "Street/audio/camera.wav": "3df1ca68c1479192e0f8cafded69a34c983640aea54007663f954a4cf5cb5932",
+    "Street/audio/camera.wav.import": "5246371660f626dae81b79378c251780cff822e17c28a946dc7c0cb178f88954",
+    "Street/audio/car.wav": "630fc6583de79f7dbea54d580edd2fe6678820e66a09c7724198b6438364e192",
+    "Street/audio/car.wav.import": "c0491672db307ae8c36902ab5f33afefb462cdea53bee176bca20dfaafa548d9",
+    "Street/audio/cart.wav": "e1813a237beb3c84a4f8c40160327955fc21ee594a72c19933ed2fc3f76742ea",
+    "Street/audio/cart.wav.import": "17b72c2949a895c2877de043bee2e1ba6040f85ba2b9533e699291d0e4913f2d",
+    "Street/audio/cat.wav": "f6d2155d0e72232edec7b3acc938ae1c4fa1c08ce6c239e028223038384c2336",
+    "Street/audio/cat.wav.import": "b33b6729f2b6c4ea4d67a0dc93a9b59abc43908fab04b720a872cc699ba3106d",
+    "Street/audio/caught.wav": "0dd4c7a8136b7e0d892da0179818e54304b611a5dda3d52911c5129219a22712",
+    "Street/audio/caught.wav.import": "4446bf46e4bf3c0837c7bc3ab704fd54dbb517bd16f9c9bb64dd84ae769da190",
+    "Street/audio/click.wav": "06a4563ca27ba753d575b495bace37f9249f44fba42e5e644bf42d994547b678",
+    "Street/audio/click.wav.import": "3f49959bce61c3ca893cf6144c6356870a293118cec622bf2271675a1557fd36",
+    "Street/audio/close.wav": "cb657197cf42a5008320d1e52f71a9d4106f5c60c3e3a83136c5e2fdef57002b",
+    "Street/audio/close.wav.import": "bf9cf8360cd2499d9ea81c9f813691fd0e0cedf24c2e8e227b6ba32011d92a6f",
+    "Street/audio/crash.wav": "21f7d51a99e0b45fb450ef1f9d250c45cc6e5b1b5088e96ed6ccdfba1a703458",
+    "Street/audio/crash.wav.import": "e7d23a702537251436a762fa3a7f9d3e1153654b0602a8121ec93cbab5615561",
+    "Street/audio/crew1.ogg": "2a1b21aa2448dcd737e98257007948af085cc4c43fd1c6312cd6957692f5b588",
+    "Street/audio/crew1.ogg.import": "143e942a51a91a28ae02ac9026f7b0c9924de00a19512c1d11203acd425e0837",
+    "Street/audio/crew2.ogg": "41cdf06f2c6d57fa644f9c7b23e563ecfe7aa25b22ec9e282aceb27ade56ea42",
+    "Street/audio/crew2.ogg.import": "680f4398a5672f9028a3d15bf15099164c70bd9aa664385a971eaae159be1ec8",
+    "Street/audio/crew3.ogg": "213c3c820324bdc02858157da11bd9113f49a01165270bd3099e09afea1e6f31",
+    "Street/audio/crew3.ogg.import": "6f36768366711c347b7e2fac28b02f0e06b85d85d1100fb8bb0b147fd37f107b",
+    "Street/audio/crew4.ogg": "c23955e7a10fa1a4e2a9d541dd4cb6cb15301b0a56bb9442781453cddff47ddb",
+    "Street/audio/crew4.ogg.import": "7b63935482eba0d8d55e9628b77355ee7fa512d01aed705ae80c59fd95250fde",
+    "Street/audio/crew5.ogg": "63dc1c0d74c34bdb361fd70ef4f5ba5627a306b39be2775db9a82f79aac17084",
+    "Street/audio/crew5.ogg.import": "3d6d1a5d7cfeeb50dd35838d43d53066de4989b8183c6e66f62d7c3c71688bf6",
+    "Street/audio/crew6.ogg": "b6c38c1989d50f69dd7c1de3d012ffdd9d362e4c2079eedd9474648e3d5b6f10",
+    "Street/audio/crew6.ogg.import": "bc1c37aebb2a03c4a3373bba5af12e85ac89a2f8a343fc4bf10827f2dfff1f76",
+    "Street/audio/door.wav": "c8cb063f1b3ff77e45619879dacf88bbdc3841dbac2d84ebc9c612cb307dd756",
+    "Street/audio/door.wav.import": "f5162517a67a84c6aed1d026d1f4d760682bed53a4fe863f82b205d42e58ed14",
+    "Street/audio/drop.wav": "44a160680fb36c16c49e4a886a832edc73b72aea967618542592600227de62a5",
+    "Street/audio/drop.wav.import": "8500a3a7f7f40a116af37f1948df97a96e8623f61c8603f562bda7430c050b28",
+    "Street/audio/move1.wav": "376411abfbfa4652afd0d299c69d4928b39bf4010e0921671266ee36736768e4",
+    "Street/audio/move1.wav.import": "64ed128330ff053c4d9f5e816d6af935cd6c2c2179d39d065bf46aa8bbd2f6c0",
+    "Street/audio/move2.wav": "285f1054a03a27d12564ea8fa9641446bc9d4bf60ea87de760a234760bd73c1c",
+    "Street/audio/move2.wav.import": "48b73daaba163178dce1301ce629dc3f58d94f408aa641a66fd1727ff31ec22b",
+    "Street/audio/move3.wav": "5f09c8438bab9902ae00598b4ffa16ba7dfc762e2ab0cd83528a71ca97eb1654",
+    "Street/audio/move3.wav.import": "907db2df4232c33034b307f2d2ccba2341f64ec62960c58d6092d0c9271197e7",
+    "Street/audio/power.wav": "6c8ea0952552fe24864aaef57e692efcbcbec091683d7240a600ec8d22c84629",
+    "Street/audio/power.wav.import": "fc4aabda5762c5552174599cc6f4b6443b548a50ecd9fd18ada24ae611a86c2a",
+    "Street/audio/print.wav": "5a1f66a9dd89210cf2bfaf2a92aea72f6a1657c91b3b8bd15c796a71b7a914f2",
+    "Street/audio/print.wav.import": "1ea2b5f49f8b7abd9ab79f42b95cfdc4991161ae7a1198d5f61a432406e03555",
+    "Street/audio/rain.ogg": "a8dc7970c08eee3b712346a5df53e925038dcd3b1bf9cc3ab0d5efa4383d831c",
+    "Street/audio/rain.ogg.import": "757fdcef492c2857f77e7e9bbb0a623cac36f71a7f25ff7395e08d146900f18d",
+    "Street/audio/rewind.wav": "b973578d38115808b240516d5c9fb0a6359b1d5daf2db4257ca88e1028198070",
+    "Street/audio/rewind.wav.import": "fa688f0ea47c829c13f4becf645cfb65e99ee17b716fd87518610deadf562f3c",
+    "Street/audio/save.wav": "dc95e78538bdbfbe65776b461dde9ceed47313ad5b28e1699217dad6ba56d939",
+    "Street/audio/save.wav.import": "ef4ddc422a7b1e136921a9c8690876248930316a73de99a9099fda7dbbfcccb0",
+    "Street/audio/smash.wav": "2d8c6993364f3363f335fc28de1cd680eb82aefd9384e4f4809af0d7dbad7684",
+    "Street/audio/smash.wav.import": "9440f745ccfdfaab0497ef35833931dd0eb48b931763ddc0fb64777d268d0c7c",
+    "Street/audio/sprint.wav": "d6c2685775d2e3c7346a8737624272bc3f2cfa61a4f4a1ec67d0cea38742545d",
+    "Street/audio/sprint.wav.import": "64d326de107fde220564875c040edbea4fb0628f408ecb432bd9758badda9df9",
+    "Street/audio/switch.wav": "065e37d6af23b8aeb1732e2177a74b85378ced3ce330bb289ac761b7c35cb86c",
+    "Street/audio/switch.wav.import": "d6eddbac2500fe7df3e09346b7d527616fe784ebaaf9d367388f151dfd1b6d5f",
+    "Street/audio/take.wav": "0614ae19172de7b5bf15184016a3cac1915620b82b96cad39f8e48f1259d3e04",
+    "Street/audio/take.wav.import": "16a875d5cfe3410ddd5d7f5bb629f2391301c7d418b68bda62ae1b02afc4cfce",
+    "Street/audio/throw.wav": "7c8ec6a053fb707ac53249385e556bd31da1054d5c3ee533740b64f4581db395",
+    "Street/audio/throw.wav.import": "4bb4e3fedb788ed3f588e01a0651a33b8f9ccb3106570b450e3530095027a8e3",
+    "Street/audio/till.wav": "a69669d7d8e8771f0d561e61abe4c43145ce1d51969da00fc71bd0885b065286",
+    "Street/audio/till.wav.import": "e122ff291dd141c200add04b0bb3a885613a652f273ace311300b9613761dc3b",
+    "Street/audio/timeout.wav": "8c95076c881656a88f9fc061e20691bca5254c8de0234a51b851aa237d3f61b1",
+    "Street/audio/timeout.wav.import": "87280498833ad0d2341a791c28cb25862b573de17e3441328fcf09e49b9b7199",
+    "Street/audio/win.wav": "df9567d1174e32c6d2d84fa5b964ce2501907b8334c4c7f9a8f5ce7c621913c2",
+    "Street/audio/win.wav.import": "7b3026048706dce72f52231cc833e5912c3d251b49a51751d15e15ce1bc1f5b1",
+    "review4/record.gd": "3212a9e9ab4bb3f8ee6ed238cd3a07f7b9547f583dd9244d95495fd88f460242"
+  },
+  "checks": {
+    "peak_db": -5.5,
+    "mean_db": -27.0,
+    "samples_per_channel": 1284800,
+    "bytes": 8963759,
+    "sha256": "4e963ac86c732820b46ac5e2578463091e049ea49e79929f61a1eac278b8f36b",
+    "decoded_frames": 803,
+    "frame_checksum": "91fabcbb988d8a41595c74886880a8970f8fe8325f1c6e7c3d3a8a590104c98f"
+  }
+}

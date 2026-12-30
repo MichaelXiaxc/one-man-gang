@@ -1,0 +1,6 @@
+# Preserve exact bytes across operating systems for recording source hashes.
+* -text
+*.ogg binary
+*.wav binary
+*.png binary
+*.jpg binary

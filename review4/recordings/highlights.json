@@ -1,0 +1,40 @@
+{
+  "peak_db": -2.3,
+  "mean_db": -26.6,
+  "samples_per_channel": 3704000,
+  "bytes": 22350363,
+  "sha256": "a684abd66a085c7370a8fe1f1031ce79d7fd6ab238ab4b1501767630f468fd69",
+  "decoded_frames": 2315,
+  "frame_checksum": "b15176ee73ec8d10100eab2def20a9964206b38762d32f7659424b8a2f6ee124",
+  "chapters": [
+    {
+      "id": 13,
+      "title": "13 猫巷围捕",
+      "start": 0,
+      "frames": 357,
+      "source_frame": 885
+    },
+    {
+      "id": 14,
+      "title": "14 钢琴谢幕",
+      "start": 357,
+      "frames": 886,
+      "source_frame": 2902
+    },
+    {
+      "id": 15,
+      "title": "15 飞车快递",
+      "start": 1243,
+      "frames": 463,
+      "source_frame": 1437
+    },
+    {
+      "id": 16,
+      "title": "16 零点换乘",
+      "start": 1706,
+      "frames": 609,
+      "source_frame": 2511
+    }
+  ],
+  "source_frames_verified": true
+}

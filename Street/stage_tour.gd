@@ -143,7 +143,7 @@ func _rail(g:Geo,rect:Rect2) -> void:
 	var h:=maxf(rect.size.x,rect.size.y)
 	var c:=rect.get_center()
 	g.pose(c.x,0,c.y,Vector3(0,-90 if long_z else 0,0))
-	if not long_z and chapter in [13,15,16]:
+	if not long_z and chapter in [4,11,13,15,16] and (chapter>=13 or not dress.vintage):
 		_worn_fence(g,h)
 		g.pose()
 		return

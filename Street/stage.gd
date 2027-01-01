@@ -32,6 +32,7 @@ var floor_fx:ShaderMaterial
 var rain_fx:ShaderMaterial
 var props: Array = []
 var shelf_piles: Array = []
+var cargo_doors:Array=[]
 var tour
 
 func scatter(broken:Dictionary,frame:int) -> void:
@@ -57,7 +58,13 @@ func build(which:int, layout:Array, sim=null) -> void:
 		if sim == null: sim = load("res://sim.gd").new(which)
 		level = which
 		rng.seed = 34706 + 479 * which
-		tour = preload("res://stage_tour.gd").new()
+		if which>=49: tour=preload("res://reprise_tour.gd").new()
+		elif which>=41: tour=preload("res://luna_tour.gd").new()
+		elif which>=35: tour=preload("res://gale_tour.gd").new()
+		elif which>=29: tour=preload("res://tide_tour.gd").new()
+		elif which>=23: tour=preload("res://river_tour.gd").new()
+		elif which>=17: tour=preload("res://expo_tour.gd").new()
+		else: tour=preload("res://stage_tour.gd").new()
 		_lighting()
 		_van()
 		tour.build(self,sim)
@@ -492,7 +499,7 @@ func _van() -> void:
 	group.name = "RunawayVan"
 	add_child(group)
 	var g := Geo.new(group,assets)
-	# Rear doors stay open. The mint spill on the road marks the handoff point.
+	# The handles and taillights stay visible when the bodywork cuts away.
 	g.pose(-10.75,0,6.25)
 	var top := Node3D.new()
 	top.name = "CutawayRoof"
@@ -540,18 +547,34 @@ func _van() -> void:
 		g.box(-1.99,1.65,1.385*s,.26,.32,.23,NIGHT)
 		side.box(.79,1.06,1.284*s,2.82,.053,.033,"ffb329",K)
 		g.soft(2.21,1.,1.128*s,.14,.49,.24,"ed3046",N)
-		side.box(2.26,1.66,1.08*s,.08,.87,.088,"53ffc1",N)
-		side.soft(2.28,1.46,1.47*s,1.05,1.66,.121,ivory,S,Vector3(0,-s*28.,0))
-		side.soft(2.32,1.74,1.41*s,.71,.54,.14,glass,M,Vector3(0,-s*28.,0))
-	roof_geo.box(2.21,2.245,0,.12,.154,1.99,"61ffc6",N)
-	g.box(2.29,.57,0,.27,.12,2.13,"40ffb7",N)
-	g.light(2.51,.024,0,4.6,3.8,"38ffc5",.72)
+		side.box(2.26,1.66,1.08*s,.08,.87,.088,"c4ebdc",M)
+		var hinge:=Node3D.new()
+		hinge.position=Vector3(-8.534,0,6.25+1.16*s)
+		add_child(hinge)
+		hinge.rotation_degrees.y=-s*42.
+		var flap:=Geo.new(hinge,assets)
+		flap.soft(.473,1.46,0,1.045,1.66,.115,ivory,S)
+		flap.soft(.478,1.746,0,.776,.602,.151,"293e54",M)
+		flap.soft(.478,1.746,0,.693,.524,.165,glass,M)
+		flap.box(.487,1.109,0,.962,.134,.128,jade,K)
+		flap.box(.882,1.277,-s*.069,.06,.201,.055,NIGHT,M)
+		flap.box(.964,.794,0,.083,.183,.158,"ff8825",N)
+		flap.flush()
+		cargo_doors.append([s,hinge])
+	roof_geo.box(2.21,2.245,0,.12,.154,1.99,"b6ddd9",M)
+	g.box(2.29,.57,0,.27,.12,2.13,"203040",M)
+	for j in 7:g.box(2.29,.647,(j-3)*.296,.239,.027,.144,"c0cdd2",M)
+	g.light(2.51,.024,0,2.6,2.3,"ffe5ae",.15)
 	g.box(.6,1.71,1.27,.72,.46,.033,"1c5a5f",K)
 	g.signboard("EXPRESS",.6,1.71,1.3,.19,"d2fff1",Vector3.ZERO,0,.74,1)
 	g.flush()
 	roof_geo.flush()
 	props.append([Rect2(-13.4,2.74,5.48,2.23),top.get_children(),0.,0.])
 	g.pose()
+
+func open_cargo(amount:float) -> void:
+	for leaf in cargo_doors:
+		leaf[1].rotation_degrees.y=leaf[0]*(85.-amount*208.)
 
 func _stores(g:Geo) -> void:
 	# Trim and continuous skirt make the cutaway read as a model, leaving the front open.

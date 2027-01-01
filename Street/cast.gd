@@ -22,9 +22,6 @@ class Doll extends Node3D:
 	var mask:Node3D
 	var arms:Array[Node3D] = []
 	var legs:Array[Node3D] = []
-	var last_time := -1.
-	var last_pace := 0.
-	var recoil := -10.
 	var index := 0
 	var phase := 0.
 
@@ -111,17 +108,11 @@ func actor(index:int, tint:Color) -> Node3D:
 	pose(a,Vector2.DOWN,0.,0.,false,0.,0.)
 	return a
 
-func pose(node:Node3D, dir:Vector2, stride:float, pace:float, carrying:bool, fallen:float, t:float) -> void:
+func pose(node:Node3D, dir:Vector2, stride:float, pace:float, carrying:bool, fallen:float, t:float, rest_ticks:int=0) -> void:
 	var a := node as Doll
 	if not a:
 		return
-	if a.last_time>t or t-a.last_time > .09:
-		a.recoil = -10.
-	elif a.last_pace>.5 and pace<.4:
-		a.recoil = t
-	a.last_pace = pace
-	a.last_time = t
-	var recoil_t := t-a.recoil
+	var recoil_t := (rest_ticks-1)/60.
 	var bounce := sin(recoil_t*24.)*exp(-recoil_t*9.) if recoil_t>0. and recoil_t<.6 else 0.
 	var step := stride*(5.8 if carrying else 4.35)
 	var swing := sin(step)
@@ -156,6 +147,14 @@ func prop(kind:String) -> Node3D:
 	if not kind.begins_with("can"):
 		_shadow(root,Items.footprint(kind))
 	var catalog = Evidence if kind in Evidence.TYPES else Items
+	if kind in preload("res://cast_expo.gd").TYPES:catalog=preload("res://cast_expo.gd")
+	if kind in preload("res://cast_river.gd").TYPES:catalog=preload("res://cast_river.gd")
+	if kind in preload("res://cast_fair.gd").TYPES:catalog=preload("res://cast_fair.gd")
+	if kind in preload("res://cast_gale.gd").TYPES:catalog=preload("res://cast_gale.gd")
+	if kind in preload("res://cast_tide.gd").TYPES:catalog=preload("res://cast_tide.gd")
+	if kind=="bouquet":catalog=preload("res://banquet_props.gd").Flowers
+	if kind=="tennis":catalog=preload("res://photo_props.gd").Ball
+	if kind=="glass":catalog=preload("res://magpie_props.gd").Mirror
 	var model := _piece(root,"prop."+kind,catalog.build.bind(kind))
 	model.name = "Model"
 	return root

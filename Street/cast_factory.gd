@@ -24,6 +24,8 @@ var cues=Signals.new()
 var hardware=Hardware.new()
 var stunts
 var power=[]
+var contacts=[]
+var current=[]
 var belt_shader:Shader
 
 func _node(parent,where=Vector3.ZERO):
@@ -92,6 +94,21 @@ void fragment(){
 		var a=s.items.socket.p
 		var b=s.items.loot.p
 		power=_wire([a,Vector2(a.x,-4.02),Vector2(b.x,-4.02),b],.013)
+		for side in [-1.,1.]:
+			var post=Clay.new()
+			post.box(Vector3(0,.1,0),Vector3(.33,.2,.68),INK,.052)
+			post.rod(Vector3.UP*.12,Vector3.UP*1.06,.066,BRASS)
+			for j in 4:
+				var q=Vector3.UP*(.224+j*.152)
+				post.rod(q,q+Vector3.UP*.094,.148,CREAM,.11,12)
+			post.oval(Vector3.UP*1.051,Vector3.ONE*.154,YELLOW)
+			var stem=_batch(self,post)
+			stem.position=view.pos(b+Vector2(side*.803,.371))
+			contacts.append(stem)
+		for i in 9:
+			var segment=_box(self,Vector3.ZERO,Vector3.ONE,Color("e1c8ff") if i%2 else VIOLET,true)
+			segment.cast_shadow=0
+			current.append(segment)
 
 func _belt(b,idx,level):
 	var rect:Rect2=b.rect
@@ -110,13 +127,17 @@ func _belt(b,idx,level):
 	mat.set_shader_parameter("repeat_x",len_m/(1.46 if cargo else 1.16))
 	mat.set_shader_parameter("base",Color("424a5d") if cargo else Color("164b89"))
 	mat.set_shader_parameter("paint",Color("ddac49") if cargo else Color("65dbff"))
+	var brass=level==11 and not view.sim.vintage
+	if brass:
+		mat.set_shader_parameter("base",Color("18535a"))
+		mat.set_shader_parameter("paint",Color("e7b753"))
 	belt.material_override=mat
 	base.add_child(belt)
 	belt.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var frame=Clay.new()
 	for s in [-1.,1.]:
 		frame.box(Vector3(0,.0,s*(depth*.5-.051)),Vector3(len_m,.057,.135),INK)
-		frame.box(Vector3(0,.034,s*(depth*.5-.049)),Vector3(len_m,.021,.055),SILVER if cargo else SKY)
+		frame.box(Vector3(0,.034,s*(depth*.5-.049)),Vector3(len_m,.021,.055),Color("fed990") if brass else SILVER if cargo else SKY)
 		for i in range(ceili(len_m*.68)):
 			frame.box(Vector3(-len_m*.5+.11+i*1.46,.052,s*(depth*.5-.051)),Vector3(.129,.019,.152),METAL)
 		if not cargo or b.d.x!=0:
@@ -359,7 +380,13 @@ func animate(f,hide):
 		for bit in row.lit:_tint(bit,tint)
 		match row.kind:
 			"bollards":
-				row.panels[0].position.y=-k*.748
+				var contact=f.show.get("scan_p",Vector2.ZERO)
+				var knock=f.tick-f.show.get("scan_hit",-124)
+				var impulse=1.-smoothstep(1.,22.,knock) if absf(gate.rect.get_center().x-contact.x)<1.32 else 0.
+				row.panels[0].position.y=-k*.748+.18*impulse*sin(knock*.61)
+				row.panels[0].rotation.x=.221*impulse*sin(knock*.592)
+				if impulse>.16 and knock%6<4:
+					for bit in row.lit:_tint(bit,CREAM)
 				row.panels[0].visible=k<.938
 			"bridge":
 				row.deck.visible=k>.015
@@ -383,5 +410,21 @@ func animate(f,hide):
 			d=d.duplicate()
 			d.stolen=f.items.loot.src>=0 or f.items.loot.owner!=-1
 		hardware.animate(row,d,time)
-	for belt in belts:belt.mat.set_shader_parameter("phase",time*(1.71 if belt.cargo else 2.84))
+	var clock_turn=minf(f.tick,1112.-f.tick)/60. if view.level==11 and view.sim.vintage else time
+	for belt in belts:belt.mat.set_shader_parameter("phase",clock_turn*(1.71 if belt.cargo else 2.84))
 	for bit in power:_tint(bit,INK if f.locked else VIOLET,not f.locked)
+	if not current.is_empty():
+		for post in contacts:post.scale.y=.23 if f.locked else 1.
+		var left=contacts[0].position+Vector3.UP*1.051
+		var right=contacts[1].position+Vector3.UP*1.051
+		var a=left
+		var frame=floorf(f.tick/4.)
+		var reach=1.-smoothstep(0.,13.,f.tick-f.show.get("spark",-100))
+		for i in 9:
+			var t=(i+1)/9.
+			var v=sin(t*PI)
+			var b=left.lerp(right,t)+v*Vector3(0.,.15*sin(i*2.68+frame*3.21)+.43*reach,.136*cos(frame*2.+i*2.87))
+			var strand=current[i]
+			strand.visible=not f.locked
+			if strand.visible:view._line(strand,a,b,.041+.037*reach)
+			a=b

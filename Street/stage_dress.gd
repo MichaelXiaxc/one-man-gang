@@ -27,6 +27,7 @@ var lamp:String
 var enamel:String
 var wall:String
 var p:Array
+var vintage=false
 var spin:Array=[]
 var ponds:Array=[]
 
@@ -34,6 +35,7 @@ func prepare(manager, sim) -> void:
 	var tour=manager
 	stage=tour.stage
 	level=stage.level
+	vintage=sim.vintage
 	p=tour.palette
 	trim=p[2]
 	lamp=p[3]
@@ -138,7 +140,7 @@ func edge(g:Geo) -> void:
 	g.pose()
 
 func solid(g:Geo,w:float,d:float,index:int,rect:Rect2) -> void:
-	if d<=.79:
+	if d<=.79 or level==11 and not vintage:
 		_wall(g,w,d)
 		return
 	match level:
@@ -473,7 +475,7 @@ func _airport(g:Geo) -> void:
 				g.light(x,.099,z,.875,.875,"58ddff",.73)
 	for x in [-11.,-.14,10.88]:
 		for i in 8: g.box(x-1.27+i*.365,.006,7.28,.191,.007,1.16,"c6cad1",S)
-	g.signboard("04",9.154,.013,4.93,2.31,"f2e8c3",TOP,0,.94,1)
+	g.signboard("N",9.154,.013,4.93,2.31,"f2e8c3",TOP,0,.94,1)
 	g.signboard("AIR MAIL",-.04,.014,5.88,.676,"d7cfa6",TOP,0,.94,1)
 	for x in [-13.54,13.44]:
 		g.box(x,.152,.32,1.48,.3,15.63,"354055",M)
@@ -489,7 +491,7 @@ func _airport(g:Geo) -> void:
 		g.tube(x,1.07,-7.67,.094,2.81,.094,GREY,M)
 		for i in 3: g.soft(x+.35*i,2.32-.08*i,-7.56,.366,.44-.05*i,.4-.05*i,"dc452f" if i%2==0 else "eddfcd",S,Vector3(0,0,-12))
 	# Large painted envelope on the sorting floor.
-	g.pose(3.79,.002,-2.57)
+	g.pose(3.79 if vintage else 3.74,.002,-2.57 if vintage else -3.77)
 	for x in [-1.,1.]:
 		g.box(x*.979,0,0,.058,.007,1.28,"b5c8d5",S)
 		g.box(x*.478,0,-.255,1.19,.007,.066,"b5c8d5",S,Vector3(0,x*38.,0))
@@ -518,16 +520,28 @@ func _airplane(g:Geo,w:float,d:float) -> void:
 
 # 05 · violet and gold jewelry salon
 func _gemini(g:Geo) -> void:
-	_rim(g,9.54,-3.44,2.34,.059,trim)
-	_rim(g,9.54,-3.44,2.19,.034,trim)
-	g.signboard("GEMINI",9.54,.011,-3.57,1.12,"dcac65",TOP,0,1.,1)
-	g.signboard("双 星 珠 宝",9.54,.012,-2.65,.36,"dfc693",TOP)
-	for x in [-3.74,-1.07,1.6]:
-		for s in [-1.,1.]:
-			g.box(x+s*.379,.004,2.262,.057,.005,1.15,"9d774f",S,Vector3(0,-s*37,0))
-			g.box(x+s*.53,.004,1.587,.059,.005,.535,"9d774f",S,Vector3(0,s*43,0))
-		g.box(x,.004,1.38,.79,.005,.063,"9d774f",S)
-		g.box(x,.004,1.809,1.43,.005,.045,"9d774f",S)
+	if vintage:
+		_rim(g,9.54,-3.44,2.34,.059,trim)
+		_rim(g,9.54,-3.44,2.19,.034,trim)
+		g.signboard("GEMINI",9.54,.011,-3.57,1.12,"dcac65",TOP,0,1.,1)
+		g.signboard("双 星 珠 宝",9.54,.012,-2.65,.36,"dfc693",TOP)
+		for x in [-3.74,-1.07,1.6]:
+			for s in [-1.,1.]:
+				g.box(x+s*.379,.004,2.262,.057,.005,1.15,"9d774f",S,Vector3(0,-s*37,0))
+				g.box(x+s*.53,.004,1.587,.059,.005,.535,"9d774f",S,Vector3(0,s*43,0))
+			g.box(x,.004,1.38,.79,.005,.063,"9d774f",S)
+			g.box(x,.004,1.809,1.43,.005,.045,"9d774f",S)
+	else:
+		_rim(g,10.43,.12,1.661,.052,trim)
+		_rim(g,10.43,.12,1.534,.031,trim)
+		g.signboard("GEMINI",10.43,.011,-.017,.818,"dcac65",TOP,0,1.,1)
+		g.signboard("双 星 珠 宝",10.43,.012,.764,.31,"dfc693",TOP)
+		for x in [-2.76,-.09,2.58]:
+			for s in [-1.,1.]:
+				g.box(x+s*.379,.004,5.512,.057,.005,1.15,"9d774f",S,Vector3(0,-s*37,0))
+				g.box(x+s*.53,.004,4.837,.059,.005,.535,"9d774f",S,Vector3(0,s*43,0))
+			g.box(x,.004,4.63,.79,.005,.063,"9d774f",S)
+			g.box(x,.004,5.059,1.43,.005,.045,"9d774f",S)
 	for x in [-12.98,12.83]:
 		g.box(x,.57,.34,.78,1.201,15.92,"280e38")
 		g.box(x,1.2,.34,.81,.191,15.93,trim,M)
@@ -661,11 +675,6 @@ func _theater(g:Geo) -> void:
 		stage._lamp(Vector3(x,3.02,-4.46),"ff435b",3.21,4.61)
 		g.tube(x,.21,-7.62,.51,.52,.51,NIGHT)
 		g.tube(x,.52,-7.58,.26,.19,.26,"ffc94a",N)
-	# Sweeping footlight pools.
-	var wheel:=_motor(stage,.0,.004,-3.903,.41)
-	for x in [-1.98,1.98]:
-		wheel.light(x,.008,.1,4.71,4.71,"fff2ae",.39)
-	wheel.flush()
 	for x in [-10.94,10.47]:
 		for j in 3:
 			g.box(x+j*.426,.003,5.312+j*.211,.097,.005,1.04,GOLD,S)
@@ -745,7 +754,7 @@ func _yard(g:Geo) -> void:
 		_hazard(g,0,0,3.11,"ffad41")
 		g.pose()
 	for z in [2.76,7.553]:g.box(-6.12,.004,z,9.42,.007,.074,"dbc15b",S)
-	g.signboard("BAY 08",8.972,.011,5.807,1.403,"eba351",TOP,0,1.,1)
+	g.signboard("BAY B",8.972,.011,5.807,1.403,"eba351",TOP,0,1.,1)
 	for x in [-12.02,-2.93,5.93,11.56]:
 		stage._lamp(Vector3(x,2.46,-6.278),"ff9917",1.527,4.692)
 	for j in 8:
@@ -753,7 +762,6 @@ func _yard(g:Geo) -> void:
 
 # 09 · underground mint
 func _foundry(g:Geo) -> void:
-	_runout(g,1.35,1.939,0.,false)
 	for s in [-1.,1.]:
 		for z in [-6.52,-3.06,.4,3.86,7.32]:
 			var x:float=s*12.95
@@ -869,7 +877,7 @@ func _vault(g:Geo,w:float,d:float,i:int) -> void:
 				g.box(xx,1.373,s*3.527,1.113,.126,1.341,"94693d",M)
 				g.box(xx,1.473,s*3.527,1.022,.078,1.161,"3d625d",S)
 				g.box(xx,1.521,s*3.527,.49,.044,.17,trim,M)
-		g.signboard("VAULT • 10",0,1.266,4.611,.41,"e7c98b",TOP,0,1.,1)
+		g.signboard("VAULT • AU",0,1.266,4.611,.41,"e7c98b",TOP,0,1.,1)
 	else:
 		for j in 6:
 			var z:float=-d*.397+j*d*.159
@@ -921,10 +929,13 @@ func _archives(g:Geo) -> void:
 		var a:float=(i-3)*TAU/12.
 		g.signboard(str(i if i!=0 else 12),c.x+2.712*cos(a),.013,c.y+2.712*sin(a),.42,"dcb472",TOP,0,1.,1)
 	for i in 2:
-		var pointer:=_motor(stage,c.x,.017+i*.006,c.y,.142 if i==0 else .03)
-		pointer.box(-1.373 if i==0 else .94,0,0,2.946 if i==0 else 1.99,.003,.133 if i==0 else .214,"dac080" if i==0 else "b58743",S)
-		pointer.flush()
-	g.tube(c.x,.024,c.y,.482,.009,.482,"efc584",S)
+		if vintage:
+			var pointer:=_motor(stage,c.x,.017+i*.006,c.y,.142 if i==0 else .03)
+			pointer.box(-1.373 if i==0 else .94,0,0,2.946 if i==0 else 1.99,.003,.133 if i==0 else .214,"dac080" if i==0 else "b58743",S)
+			pointer.flush()
+			continue
+		# The actual hands are geared to the escapement in the simulation.
+		g.tube(c.x,.027+i*.003,c.y,.86-i*.277,.012,.86-i*.277,"efc584",S)
 	for x in [3.379,10.601]:
 		stage._lamp(Vector3(x,2.511,.13),"ec9759",2.911,4.623)
 

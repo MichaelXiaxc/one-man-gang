@@ -2,6 +2,8 @@ extends RefCounted
 ## Only world-state rules live here. Never looks up an official route or a role number.
 static func begin(s):
     s.show={"cat":0,"way":0,"vaults":0,"cat_chase":-1,"cat_ready":false,"help_ids":[],"held_by":-1,"wobble":0,"recovery":0,"rolling":false,"catch_tick":-1,"turn":0,"catcher":-1,"facing":0,"ignore":-1}
+    if s.level in [14,55]:
+        s.show.merge({"held_ticks":0,"touch":0,"bends":0,"load_dir":Vector2.ZERO,"bend_tick":-200,"last_support":-200,"boot":-1})
     for a in s.actors:
         a["motion"]=Vector2.ZERO
         a["brace"]=false
@@ -32,18 +34,31 @@ static func pulse(s):
     if s.devices.is_empty():return
     var p=s.devices.back()
     if p.kind!="pulse":return
-    if s.tick==p.start or s.tick==p.start-60 or s.tick==p.start-120:
-        s.event("bell" if s.tick==p.start else "switch",p.p,-1,p.name)
-    if s.tick==p.end:s.event("close",p.p,-1,p.name)
-    p.lit=s.tick>=p.start and s.tick<p.end
+    if s.level==12:
+        # A microphone fixed to the gong measures its actual distraction
+        # window. Cutting the mains can silence an earlier rehearsal.
+        p.cap=320
+        p.time=maxi(0,s.noise-s.tick) if s.lure.distance_to(s.devices[2].p)<2.0 else 0
+        p.lit=p.time>0
+        return
+    # The hotel car returns on its regular run. Missing one lift costs time,
+    # not the whole attempt. Its bell and the three lenses share this clock.
+    var local=s.tick
+    if s.level==3 and local>=p.end:
+        local=posmod(local-p.end,300)+p.end-300
+    if local==p.start or local==p.start-60 or local==p.start-120:
+        s.event("bell" if local==p.start else "switch",p.p,-1,p.name)
+    if s.tick==p.end or (s.level==3 and s.tick>p.end and (s.tick-p.end)%300==0):
+        s.event("close",p.p,-1,p.name)
+    p.lit=local>=p.start and local<p.end
     p.cap=p.end-p.start if p.lit else p.start
-    p.time=maxi(0,(p.end if p.lit else p.start)-s.tick)
-    p.label=p.name if s.tick<p.end else "已过点"
+    p.time=maxi(0,(p.end if p.lit else p.start)-local)
+    p.label=p.name if local<p.end else "已过点"
 
 # Both people have to reach the same span of net and each other. The jump
 # starts at the climber, with a landing directly above the helper's hands.
 static func _edge(s,a,down):
-    if s.level not in [13,15,16] or a.hand!="" or a.vault>0.:return -1
+    if (s.level not in [4,11,13,15,16] and not (s.level==18 and down)) or a.hand!="" or a.vault>0.:return -1
     for i in s.fences.size():
         var wall=s.fences[i]
         if wall.size.x<wall.size.y:continue
@@ -106,6 +121,9 @@ static func pre_move(s,a,c):
         if elapsed>=30:
             a.p=a.land
             a.vault=0.
+            # A wall behind us cannot trigger a second upward jump.
+            # Keep the climb gesture live for the next span in the station.
+            if s.level==16 and a.dir.y<-.6:a.rest_hold=0
             s.event("bump",a.p,a.id,"落地")
         return true
     if not c.hold:a.rest_hold=0
@@ -122,20 +140,24 @@ static func pre_move(s,a,c):
         a.brace=false
         a.rest_hold=1
         a.springboard=-1
+        s.show.dropovers=s.show.get("dropovers",0)+1
         s.event("boost",a.p,a.id,"翻回")
         s.say(a,"翻回！",28)
         return true
     if a.brace and not c.hold:a.brace=false
-    if a.brace and c.hold and c.d==Vector2.ZERO:return true
+    if a.brace and c.hold:
+        # Pressing into a wall must not strobe the springboard off on
+        # alternate ticks. A lateral or reverse stride still lets go.
+        if c.d==Vector2.ZERO or (c.d.y<-.7 and absf(c.d.x)<.2):return true
     if a.brace:a.brace=false
     if c.use and c.target=="boost":return brace(s,a,c)
-    if s.level==14 and a.hand=="":
+    if s.level in [14,55] and a.hand=="":
         a.helping=c.hold and c.target!="loot"
     return false
 
 static func clockwork(s):
     if s.level==13:_cat(s)
-    if s.level==14:_piano(s)
+    if s.level in [14,55]:_piano(s)
 
 static func _run(s,dest,speed):
     var cat=s.items.loot
@@ -275,9 +297,24 @@ static func _cat(s):
 static func _piano(s):
     var st=s.show
     var piano=s.items.loot
-    if st.recovery>0:st.recovery-=1
+    if st.recovery>0:
+        st.recovery-=1
+        # A hand on the fallen case rights it faster. This is especially
+        # useful when the first musician is still flat on the ice.
+        for a in s.actors:
+            if a.helping and a.hand=="" and not a.caught and not a.escaped and a.fallen<=0 and a.get("pump",-1)<0 and s.within(a.p,piano.p,1.76):
+                st.recovery=maxi(0,st.recovery-3)
+                st.righting=s.tick
+                if st.recovery==0:
+                    s.event("ratchet",piano.p,a.id)
+                    break
     for a in s.actors:a.lift=0.
-    if piano.owner<0:return
+    if piano.owner<0:
+        st.held_by=-1
+        st.touch=0
+        st.wobble=maxi(0,st.wobble-1)
+        st.load_dir=Vector2.ZERO
+        return
     var owner=s.actors[piano.owner]
     var helper=-1
     var dist=1.94
@@ -286,20 +323,38 @@ static func _piano(s):
         if a.p.distance_to(piano.p)<dist and s.within(a.p,piano.p,dist):
             helper=a.id
             dist=a.p.distance_to(piano.p)
+    var moving=owner.pace>.015
+    var turns=moving and st.load_dir!=Vector2.ZERO and st.load_dir.dot(owner.motion.normalized())<.425
+    if moving:st.load_dir=owner.motion.normalized()
     if helper>=0:
         if st.held_by!=helper:
-            if not st.help_ids.has(helper):st.help_ids.append(helper)
-            s.say(s.actors[helper],"扶稳了",44)
+            st.touch=0
+            st.boot=s.tick
+            s.event("squash",piano.p,helper)
+        st.touch+=1
+        if st.touch==10:
             s.event("pass",piano.p,helper,"托琴")
-            s.event("switch",piano.p,helper)
-        st.wobble=0
-    elif owner.pace>.015:
+        if st.touch>=10:
+            st.wobble=maxi(st.wobble-4,0)
+            st.last_support=s.tick
+            if moving:st.held_ticks+=1
+            if st.touch>=24 and not st.help_ids.has(helper):st.help_ids.append(helper)
+    elif moving:
+        st.touch=0
         st.wobble+=1
-        if st.wobble==132:
-            s.say(owner,"开始偏了",43)
-            s.event("bell",piano.p,owner.id,"失衡预警")
-        if st.wobble==180:
-            s.say(owner,"要滑了！",42)
+        if turns and s.tick-st.last_support>9:st.wobble+=7
+        if st.wobble>=132 and st.wobble<140 and s.tick-st.get("worry",-120)>69:
+            st.worry=s.tick
+            s.event("bell",piano.p,owner.id,"失衡")
+        if st.wobble==180:s.event("ratchet",piano.p,owner.id)
+    elif owner.rest>=14:
+        # A planted foot buys breathing room, but cannot undo the whole tilt
+        # in an instant. Resting on the pavement is quicker.
+        if owner.rest%3==0:st.wobble=maxi(0,st.wobble-1)
+    if turns and s.tick-st.bend_tick>27 and s.tick-st.last_support<8:
+        st.bends+=1
+        st.bend_tick=s.tick
+        s.event("star",piano.p,owner.id)
     st.held_by=helper
     owner.lift=clampf((st.wobble-125)/88.,0.,1.)
     if st.wobble>=204:
@@ -310,12 +365,43 @@ static func _piano(s):
         st.recovery=152
         s.say(owner,"搭把手……",88)
 
+# Retractable bollards have gaps for people but not for bulky cargo.
+# A high pass (measured at the parcel centre) can clear their caps.
+const SCAN=1.27
+static func scan(gates,p,q,clearance=0.):
+    for g in gates:
+        if g.v>=.72:continue
+        var plane=g.rect.get_center().x
+        if absf(p.x-q.x)<.00001:continue
+        var face=plane+clearance*signf(p.x-plane)
+        if absf(q.x-plane)>=absf(p.x-plane) and (q.x-plane)*(p.x-plane)>0.:continue
+        if absf(p.x-plane)>clearance and (p.x-face)*(q.x-face)>0.:continue
+        var y=lerpf(p.y,q.y,clampf((face-p.x)/(q.x-p.x),0.,1.))
+        if y>=g.rect.position.y and y<=g.rect.end.y:return true
+    return false
+static func scan_hit(s,p,id):
+    if s.tick-s.show.get("scan_hit",-94)<26:return
+    s.show.scan_hit=s.tick
+    s.show.scan_p=p
+    s.event("knock",p,id)
+    s.event("squash",p,id)
+static func check_step(s,a,prev):
+    if not scan(s.gates,prev,a.p,.488):return
+    a.p.x=prev.x
+    a.dash=false
+    scan_hit(s,a.p,a.id)
+static func check_air(s,o,prev):
+    if o.height>SCAN or not scan(s.gates,prev,o.p):return
+    o.p.x=prev.x
+    o.vel.x*=-.61
+    scan_hit(s,o.p,o.src)
 static func load_in_air(s,o):
     if s.level not in [15,16] or s.car.loaded or o.air>15:return false
-    if o.p.distance_to(s.car.p)>1.72:return false
+    if o.p.distance_to(s.car.p)>1.72 or scan(s.gates,o.p,s.car.p):return false
     s.car.loaded=true
     s.show.rolling=s.car.vel.length()>1.
     s.show.catch_tick=s.tick
+    s.show.catch_driver=s.car.driver
     o.owner=-3
     o.air=0
     o.p=s.car.p
